@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://geografia-analitica.github.io/sitemap.xml
+Sitemap: https://geografiaanalitica.com.br/sitemap.xml
