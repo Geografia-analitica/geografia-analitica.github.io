@@ -146,7 +146,10 @@ textarea{min-height:110px;resize:vertical}
 .mod p{color:var(--muted);font-size:.93rem;margin:0}
 @media (max-width:760px){.ofc{grid-template-columns:1fr}}
 .works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
-.work{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:8px;align-content:start}
+.work{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:8px;align-content:start;text-decoration:none;color:inherit;transition:border-color .18s ease,transform .18s ease}
+.work:hover{border-color:var(--lagoa);transform:translateY(-2px)}
+.work:hover h3{color:var(--lagoa)}
+.work-cover{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;object-position:center;border-radius:8px;margin-bottom:6px;background:var(--ground);border:1px solid var(--line)}
 .work .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--terra)}
 .work h3{font-size:1.1rem;font-weight:700;line-height:1.25;letter-spacing:-.01em}
 .work p{color:var(--muted);font-size:.9rem}
@@ -223,37 +226,53 @@ footer .brand{font-size:1rem}
     <img class="herologo" src="logo.png" alt="Geografia Analítica">
     <p class="word">geografia analítica<span class="cur">_</span></p>
     <h1 class="claim">Dados e tecnologia aplicados ao território, <em>para decidir com evidências</em></h1>
-    <p class="sub">Um projeto de Lay, profissional de geografia e dados em Maceió. Análise espacial, geomarketing e inteligência artificial — e também design, criação de sites e formação para quem está começando um negócio.</p>
+    <p class="sub">Estúdio de Geografia, Dados e Tecnologia especializado em inteligência territorial. Desenvolvemos estudos socioeconômicos e demográficos, análises espaciais, mapas, indicadores e soluções digitais para empresas, instituições e organizações.</p>
     <div class="cta"><a class="btn primary" href="#contato">Pedir orçamento</a><a class="btn" href="#curso">Conhecer o curso de MEI</a></div>
     <a class="down" href="#servicos" aria-label="Ver serviços">▾</a>
   </div>
 
   <div class="dest">
-    <a class="dcard" href="#servicos"><span class="k">SERVIÇO</span><h3>Dados e IA no território</h3><p>Análise espacial, satélite e automação de mapas.</p><span class="go">Ver serviços →</span></a>
-    <a class="dcard" href="#servicos"><span class="k">SERVIÇO</span><h3>Geomarketing</h3><p>Onde abrir, quem atender, até onde entregar.</p><span class="go">Ver serviços →</span></a>
-    <a class="dcard" href="#servicos"><span class="k">SERVIÇO</span><h3>Criação de sites</h3><p>Endereço próprio na internet, com contato que funciona.</p><span class="go">Ver serviços →</span></a>
-    <a class="dcard" href="#servicos"><span class="k">SERVIÇO</span><h3>Design e peças</h3><p>Identidade, cards, convites, pôsteres e portfólios.</p><span class="go">Ver serviços →</span></a>
-    <a class="dcard hl" href="#curso"><span class="k">CURSO</span><h3>MEI do zero ao primeiro ano</h3><p>Dez módulos, apostila em PDF, turma ou individual.</p><span class="go">Conhecer o curso →</span></a>
+    <a class="dcard" href="#servicos">
+      <span class="k">FRENTE 01</span>
+      <h3>Inteligência Territorial</h3>
+      <p>Estudos socioeconômicos e demográficos, geoprocessamento e análise espacial para compreender dinâmicas e oportunidades nos territórios.</p>
+      <span class="go">Ver serviços →</span>
+    </a>
+    <a class="dcard" href="#servicos">
+      <span class="k">FRENTE 02</span>
+      <h3>Dados e Tecnologia</h3>
+      <p>Mapas temáticos, cartografia digital, dashboards e indicadores para transformar dados em informação útil à decisão.</p>
+      <span class="go">Ver serviços →</span>
+    </a>
+    <a class="dcard" href="#servicos">
+      <span class="k">FRENTE 03</span>
+      <h3>Soluções Digitais e Formação</h3>
+      <p>Sites, materiais digitais, portfólios e formação para comunicar projetos, organizar informações e desenvolver capacidades.</p>
+      <span class="go">Ver serviços →</span>
+    </a>
   </div>
 
   <section id="trabalhos">
     <div class="sh"><span class="eyebrow">Trabalhos</span><h2>Feitos recentemente</h2></div>
     <div class="works">
-      <a class="work" href="https://www.instagram.com/geografia.analitica/" target="_blank" rel="noopener">
+      <a class="work" href="https://www.instagram.com/reel/DdkUlCrpacR/" target="_blank" rel="noopener">
+        <img class="work-cover" src="portfolio-zona-sul.webp" alt="Mapa de Maceió destacando a Zona Sul, entre a Laguna Mundaú e o oceano" loading="lazy">
         <span class="k">VÍDEO · DADOS ↗</span>
         <h3>Zona Sul de Maceió: entre a laguna e o mar</h3>
         <p>Sete bairros entre o oceano e a Laguna Mundaú, com a perda de população entre dois Censos e o patrimônio da região.</p>
         <span class="src">IBGE · Censos 2010 e 2022 · imagem de satélite</span>
       </a>
       
-      <a class="work" href="https://www.instagram.com/geografia.analitica/" target="_blank" rel="noopener">
+      <a class="work" href="https://www.instagram.com/reel/Dd2Ux3opENN/" target="_blank" rel="noopener">
+        <img class="work-cover" src="portfolio-jacintinho.webp" alt="Mapa de Maceió com destaque para o território do Jacintinho" loading="lazy">
         <span class="k">VÍDEO · RELEVO ↗</span>
         <h3>Jacintinho: a cidade que subiu a ladeira</h3>
         <p>Densidade, grotas e cultura popular num dos bairros mais habitados de Maceió, com modelo de elevação e perfil topográfico.</p>
         <span class="src">IBGE · modelo de elevação · Prefeitura de Maceió</span>
       </a>
       
-      <a class="work" href="https://www.instagram.com/geografia.analitica/" target="_blank" rel="noopener">
+      <a class="work" href="https://www.instagram.com/reel/DflAfRfp8ab/" target="_blank" rel="noopener">
+        <img class="work-cover" src="portfolio-braskem.webp" alt="Mapa de Maceió com destaque para os cinco bairros afetados pela subsidência" loading="lazy">
         <span class="k">VÍDEO · TERRITÓRIO ↗</span>
         <h3>Cinco bairros e o que há embaixo deles</h3>
         <p>O esvaziamento de Pinheiro, Mutange, Bebedouro, Bom Parto e Farol, com comparação de satélite entre 2018 e 2024.</p>
@@ -290,7 +309,7 @@ footer .brand{font-size:1rem}
       <div>
         <div class="text">
           <h2 style="font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800;letter-spacing:-.025em">Dados, tecnologia e território.</h2>
-          <p>Geografia Analítica trabalha com dados e tecnologia aplicados a problemas concretos: de análise de território e geomarketing a design, sites, automações e formação para quem está começando um negócio.</p>
+          <p>A Geografia Analítica é um estúdio de Geografia, Dados e Tecnologia especializado em inteligência territorial. Trabalhamos com mapas, análises espaciais, indicadores e estudos socioeconômicos para apoiar decisões de empresas, instituições, organizações e iniciativas territoriais.</p>
         </div>
         <div class="principles">
           <div><h3>Dado não é neutro</h3><p>Todo mapa depende de quem mede e do que fica de fora. As duas coisas são mostradas.</p></div>
@@ -787,4 +806,3 @@ document.getElementById('copy-msg').onclick=e=>copyText(document.getElementById(
 })();
 </script>
 </body></html>
-
