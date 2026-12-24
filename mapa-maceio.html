@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://geografiaanalitica.com.br/mapa-maceio.html">
 <link rel="icon" type="image/png" href="/logo.png">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Geografia Analítica">
-<meta property="og:title" content="Mapa interativo de Maceió: moradores e escolas por bairro | Geografia Analítica"><meta property="og:description" content="Explore os 50 bairros de Maceió num mapa interativo de satélite: moradores, densidade e escolas, com dados do Censo 2022 (IBGE) e do Inep."><meta property="og:image" content="https://geografiaanalitica.com.br/mapa-maceio-demo.webp"><meta property="og:url" content="https://geografiaanalitica.com.br/mapa-maceio.html">
+<meta property="og:title" content="Mapa interativo de Maceió: moradores e escolas por bairro | Geografia Analítica"><meta property="og:description" content="Explore os 50 bairros de Maceió num mapa interativo de satélite: moradores, densidade e escolas, com dados do Censo 2022 (IBGE) e do Inep."><meta property="og:image" content="https://geografiaanalitica.com.br/mapa-densidade.webp"><meta property="og:url" content="https://geografiaanalitica.com.br/mapa-maceio.html">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -301,6 +301,7 @@ th:first-child,td:first-child{text-align:left} thead th{color:var(--muted);font-
 .tog input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .18s}
 .tog input:checked{background:var(--terra)}.tog input:checked::after{transform:translateX(20px)}
 .tog input:focus-visible{outline:2px solid var(--lagoa);outline-offset:2px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #leg{display:grid;gap:5px;font-size:.86rem;color:var(--muted)}#leg div{display:flex;align-items:center;gap:9px}#leg i{width:22px;height:14px;border-radius:3px;flex:none}
 #leg[hidden]{display:none}
 #info{border-top:1px solid var(--line);padding-top:16px;font-size:.95rem;color:var(--muted)}
@@ -324,17 +325,18 @@ th:first-child,td:first-child{text-align:left} thead th{color:var(--muted);font-
   <aside class="painel" aria-label="Controles do mapa">
     <label for="sel">Ir para um bairro<select id="sel"><option value="">Maceió inteira</option></select></label>
     <fieldset><legend>Camadas</legend>
-      <label class="tog"><input type="checkbox" id="l-dens" checked><span>Moradores por km²</span></label>
+      <label class="tog"><input type="checkbox" id="l-dens" checked><span>Cores nos bairros</span></label>
+      <label class="cor" for="cor"><span class="oculto">Colorir por</span><select id="cor"><option value="dens">Moradores por km²</option><option value="mdom">Moradores por domicílio</option></select></label>
       <label class="tog"><input type="checkbox" id="l-esc"><span>Escolas</span></label>
       <label class="tog"><input type="checkbox" id="l-nom" checked><span>Nomes dos bairros</span></label>
       <label class="tog"><input type="checkbox" id="l-sat" checked><span>Imagem de satélite</span></label>
     </fieldset>
-    <div id="leg" aria-label="Legenda: moradores por km²"></div>
+    <div id="leg" aria-label="Legenda"></div>
     <div id="info" aria-live="polite"></div>
   </aside>
 </div>
 <section class="pblock"><h2>De onde vêm os dados</h2><ul>
-<li><b>Moradores e área:</b> IBGE, Censo 2022, somados por bairro.</li>
+<li><b>Moradores, domicílios e área:</b> IBGE, Censo 2022, somados por bairro. Moradores por domicílio é a divisão do total de moradores pelos domicílios particulares permanentes ocupados.</li>
 <li><b>Escolas:</b> Inep, 2023. São 332 escolas com localização no cadastro. As que não têm coordenada não aparecem, então o total real pode ser maior.</li>
 <li><b>Limites dos bairros:</b> IBGE, malha simplificada de 2010, obtida pelo pacote geobr (Ipea). Pode haver diferença de alguns metros em relação à imagem.</li>
 <li><b>Imagem de satélite:</b> Esri World Imagery.</li></ul></section>
@@ -348,18 +350,21 @@ th:first-child,td:first-child{text-align:left} thead th{color:var(--muted);font-
 <script>
 (async function(){
   const $=i=>document.getElementById(i), msg=$('mapmsg'), nf=v=>v.toLocaleString('pt-BR');
-  const cortes=[1000,3000,6000,10000,15000], cores=['#17325F','#1E5BB8','#5B9BFF','#BFD9FF','#FFB066','#FF7A00'];
-  const rot=['menos de 1.000','1.000 a 3.000','3.000 a 6.000','6.000 a 10.000','10.000 a 15.000','15.000 ou mais'];
+  const TEMAS={
+    dens:{t:'Moradores por km²',cortes:[1000,3000,6000,10000,15000],cores:['#17325F','#1E5BB8','#5B9BFF','#BFD9FF','#FFB066','#FF7A00'],rot:['menos de 1.000','1.000 a 3.000','3.000 a 6.000','6.000 a 10.000','10.000 a 15.000','15.000 ou mais']},
+    mdom:{t:'Moradores por domicílio',cortes:[2.6,2.7,2.8,2.9,3],cores:['#0B4F4A','#12857A','#3DBFA8','#B9F0D8','#F3D36B','#E8A200'],rot:['menos de 2,6','2,6 a 2,7','2,7 a 2,8','2,8 a 2,9','2,9 a 3,0','3,0 ou mais']}};
+  const rampa=k=>{const T=TEMAS[k];return ['case',['==',['get',k],null],'#5A6475',['step',['to-number',['get',k]],T.cores[0],...T.cortes.flatMap((c,i)=>[c,T.cores[i+1]])]]};
+  const legenda=k=>{const T=TEMAS[k];$('leg').innerHTML=`<strong style="color:var(--ink)">${T.t}</strong>`+T.cores.map((c,i)=>`<div><i style="background:${c}"></i>${T.rot[i]}</div>`).join('')};
   const falha=()=>{msg.textContent='Não foi possível carregar o mapa neste navegador. Tente atualizar a página ou abrir em outro aparelho.'};
   let dados;
-  try{ if(!window.maplibregl) throw 0; const r=await fetch('/dados-mapa-maceio.json'); if(!r.ok) throw 0; dados=await r.json(); }catch(e){falha();return}
-  $('leg').innerHTML='<strong style="color:var(--ink)">Moradores por km²</strong>'+cores.map((c,i)=>`<div><i style="background:${c}"></i>${rot[i]}</div>`).join('');
+  try{ if(!window.maplibregl) throw 0; const r=await fetch('/dados-mapa-maceio.json?v=2'); if(!r.ok) throw 0; dados=await r.json(); }catch(e){falha();return}
+  legenda('dens');
   const B=dados.bairros.features, geral=[[-35.80,-9.715],[-35.62,-9.505]];
   B.forEach(f=>{const o=document.createElement('option');o.value=f.id;o.textContent=f.properties.nome;$('sel').append(o)});
   const total=B.reduce((s,f)=>s+f.properties.pop,0);
   const kv=(a,b)=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`;
   function info(p){
-    $('info').innerHTML=p?`<h2>${p.nome}</h2>`+kv('Moradores',nf(p.pop))+kv('Moradores por km²',nf(p.dens))+kv('Área',nf(p.area)+' km²')+kv('Escolas no mapa',nf(p.esc))
+    $('info').innerHTML=p?`<h2>${p.nome}</h2>`+kv('Moradores',nf(p.pop))+kv('Moradores por km²',nf(p.dens))+kv('Moradores por domicílio',p.mdom?p.mdom.toLocaleString('pt-BR',{minimumFractionDigits:2}):'sem moradores')+kv('Área',nf(p.area)+' km²')+kv('Escolas no mapa',nf(p.esc))
       :`<h2>Maceió</h2>`+kv('Moradores nos bairros',nf(total))+kv('Bairros',B.length)+kv('Escolas no mapa',nf(dados.escolas.features.length))+'<p style="margin-top:10px">Toque num bairro para ver os dados.</p>';
   }
   info();
@@ -378,14 +383,14 @@ th:first-child,td:first-child{text-align:left} thead th{color:var(--muted);font-
   map.on('load',()=>{
     msg.remove();
     map.addSource('b',{type:'geojson',data:dados.bairros,attribution:'Dados: IBGE, Inep e geobr/Ipea'}); map.addSource('e',{type:'geojson',data:dados.escolas});
-    map.addLayer({id:'dens',type:'fill',source:'b',paint:{'fill-color':['step',['get','dens'],cores[0],...cortes.flatMap((c,i)=>[c,cores[i+1]])],'fill-opacity':['interpolate',['linear'],['zoom'],11,.68,15,.38]}});
+    map.addLayer({id:'dens',type:'fill',source:'b',paint:{'fill-color':rampa('dens'),'fill-opacity':['interpolate',['linear'],['zoom'],11,.68,15,.38]}});
     map.addLayer({id:'toque',type:'fill',source:'b',paint:{'fill-color':'#fff','fill-opacity':['case',['boolean',['feature-state','hov'],false],.14,0]}});
     map.addLayer({id:'lim',type:'line',source:'b',paint:{'line-color':'#fff','line-opacity':['case',['boolean',['feature-state','sel'],false],1,.75],'line-width':['case',['boolean',['feature-state','sel'],false],4,1.1]}});
-    map.addLayer({id:'esc',type:'circle',source:'e',layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,2.6,13,5.5,16,10],'circle-color':'#fff','circle-stroke-color':'#0A1628','circle-stroke-width':1.6}});
+    map.addLayer({id:'esc',type:'circle',source:'e',layout:{visibility:'none'},paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,2.6,13,5.5,16,10],'circle-color':'#FF8A1F','circle-stroke-color':'#fff','circle-stroke-width':1.6}});
     B.forEach(f=>{const s=document.createElement('span');s.className='nb';s.textContent=f.properties.nome;new maplibregl.Marker({element:s}).setLngLat(f.properties.c).addTo(map)});
     const nomes=()=>$('mapa').classList.toggle('semnomes',!$('l-nom').checked||map.getZoom()<12.2); map.on('zoom',nomes); nomes();
     const vis=(l,v)=>map.setLayoutProperty(l,'visibility',v?'visible':'none');
-    $('l-dens').onchange=e=>{vis('dens',e.target.checked);$('leg').hidden=!e.target.checked}; $('l-esc').onchange=e=>{vis('esc',e.target.checked);if(!e.target.checked)pop.remove()}; $('l-sat').onchange=e=>vis('sat',e.target.checked); $('l-nom').onchange=nomes;
+    $('l-dens').onchange=e=>{vis('dens',e.target.checked);$('leg').hidden=!e.target.checked;$('cor').disabled=!e.target.checked}; $('cor').onchange=e=>{map.setPaintProperty('dens','fill-color',rampa(e.target.value));legenda(e.target.value)}; $('l-esc').onchange=e=>{vis('esc',e.target.checked);if(!e.target.checked)pop.remove()}; $('l-sat').onchange=e=>vis('sat',e.target.checked); $('l-nom').onchange=nomes;
     ['l-dens','l-esc','l-sat'].forEach(i=>$(i).onchange({target:$(i)}));
     let hov=null; const solta=()=>{if(hov!==null)map.setFeatureState({source:'b',id:hov},{hov:false});hov=null;map.getCanvas().style.cursor=''};
     map.on('mousemove','toque',e=>{const id=e.features[0].id;if(id!==hov){solta();hov=id;map.setFeatureState({source:'b',id},{hov:true})}map.getCanvas().style.cursor='pointer'}); map.on('mouseleave','toque',solta);
