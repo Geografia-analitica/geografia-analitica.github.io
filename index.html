@@ -319,6 +319,9 @@ footer .brand{font-size:1rem}
 .dcard.hl .go{justify-self:start;background:var(--terra);color:var(--ground);font:700 .92rem var(--body);padding:10px 18px;border-radius:999px;margin-top:8px}
 .dcard.hl{border-color:var(--terra)} .dcard.hl .k{color:var(--terra)}
 @media (max-width:760px){.top{align-items:center}.nexos-btn{order:0}.top nav{order:3;margin-left:0}}
+.obs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.obs3 img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+@media (max-width:560px){.obs3{grid-template-columns:1fr 1fr}.obs3 img:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -402,6 +405,13 @@ footer .brand{font-size:1rem}
     <div class="sh"><span class="eyebrow">Portfólio</span><h2>Projetos e entregas recentes</h2></div>
     <p class="section-intro">Uma seleção de estudos territoriais e visualizações de dados. Cada trabalho apresenta uma pergunta, um recorte e uma forma de transformar informação em leitura acessível.</p>
     <div class="works">
+      <a class="work" style="grid-column:1/-1;border-color:var(--terra)" href="/observatorio-caso-braskem.html">
+        <span class="obs3"><img src="/mapa-minas-braskem.webp" width="885" height="498" alt="Mapa das minas de sal-gema da Braskem, numeradas, com as cavidades no subsolo sobre os bairros Mutange, Bebedouro e Pinheiro" loading="lazy" decoding="async"><img src="/mapa-patrimonio-lagunar.webp" width="915" height="515" alt="Mapa do patrimônio arquitetônico da região lagunar de Maceió, com pontos coloridos por tipo de bem" loading="lazy" decoding="async"><img src="/mapa-regiao-lagunar.webp" width="930" height="524" alt="Mapa de localização dos bairros da região lagunar de Maceió, entre as lagoas Mundaú e Manguaba e o mar" loading="lazy" decoding="async"></span>
+        <span class="k">MAPAS · LABHACKER →</span>
+        <h3 style="font-size:1.5rem">Mapas interativos para o Observatório Caso Braskem</h3>
+        <p>As minas de sal-gema no subsolo, o patrimônio arquitetônico e os bairros da região das lagoas, em mapas publicados no site do Observatório.</p>
+        <span class="src">Serviço Geológico do Brasil · IBGE · ANA · UFAL</span>
+      </a>
       <a class="work" href="https://www.instagram.com/reel/DdkUlCrpacR/" target="_blank" rel="noopener noreferrer">
         <img class="work-cover" src="portfolio-zona-sul.webp" width="899" height="1599" decoding="async" alt="Mapa de Maceió destacando a Zona Sul, entre a Laguna Mundaú e o oceano" loading="lazy">
         <span class="k">VÍDEO · DADOS ↗</span>
